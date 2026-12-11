@@ -567,7 +567,7 @@ regForm.addEventListener("reset", () => {
     // Clear file size messages
     photoSize.textContent = "";
     receiptSize.textContent = "";
-s
+
     // Restore size message styling
     photoSize.className = "size-text";
     receiptSize.className = "size-text";
@@ -1195,7 +1195,7 @@ window.addEventListener("load", async () => {
 function payUPI(){
 
   const upiId = "8197901199@ybl";
-  const name = "JP Boys Cricket";
+  const name = "K B UMESH";
   const amount = "800";
   const note = "Registration Fee";
 
@@ -1245,14 +1245,29 @@ function payGPay(){
 
 
 <script>
-const upiId = "8197901199@ybl";
-const name = "JP Boys Cricket";
+const upiId = "umeshcse09@ybl";
+const name = "K B UMESH";
 const amount = "800";
 const note = "Registration Fee";
 
 // 🔥 Common UPI link
-function getUPILink(){
-  return `upi://pay?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+
+
+// function getUPILink(){
+//   return `upi://pay?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+// }
+
+
+
+function getUPILink() {
+  const params = new URLSearchParams({
+    pa: upiId,
+    pn: name,
+    am: amount,
+    cu: "INR"
+  });
+
+  return "upi://pay?" + params.toString();
 }
 
 // 🔥 PhonePe
@@ -1260,17 +1275,21 @@ function payPhonePe(){
   openUPI();
 }
 
-// 🔥 Google Pay
-function payGPay(){
-  openUPI();
-}
+// // 🔥 Google Pay
+// function payGPay(){
+//   openUPI();
+// }
 
 // 🔥 Open UPI app
 function openUPI(){
+
+
+    // mark that user went to payment app
+  localStorage.setItem("upi_redirect", "true");
+
   window.location.href = getUPILink();
 
-  // mark that user went to payment app
-  localStorage.setItem("upi_redirect", "true");
+
 }
 
 // ✅ Smart return detection (ONLY when user comes back)
