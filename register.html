@@ -1245,73 +1245,114 @@ function payGPay(){
 
 
 <script>
-const upiId = "umeshcse09@ybl";
-const name = "K B UMESH";
-const amount = "800";
-const note = "Registration Fee";
+// const upiId = "umeshcse09@ybl";
+// const name = "K B UMESH";
+// const amount = "800";
+// const note = "Registration Fee";
 
-// 🔥 Common UPI link
+// // 🔥 Common UPI link
 
 
-// function getUPILink(){
-//   return `upi://pay?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+// // function getUPILink(){
+// //   return `upi://pay?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+// // }
+
+
+
+// function getUPILink() {
+//   const params = new URLSearchParams({
+//     pa: upiId,
+//     pn: name,
+//     am: amount,
+//     cu: "INR"
+//   });
+
+//   return "upi://pay?" + params.toString();
 // }
 
-
-
-function getUPILink() {
-  const params = new URLSearchParams({
-    pa: upiId,
-    pn: name,
-    am: amount,
-    cu: "INR"
-  });
-
-  return "upi://pay?" + params.toString();
-}
-
-// 🔥 PhonePe
-function payPhonePe(){
-  openUPI();
-}
-
-// // 🔥 Google Pay
-// function payGPay(){
+// // 🔥 PhonePe
+// function payPhonePe(){
 //   openUPI();
 // }
 
-// 🔥 Open UPI app
-function openUPI(){
+// // // 🔥 Google Pay
+// // function payGPay(){
+// //   openUPI();
+// // }
+
+// // 🔥 Open UPI app
+// function openUPI(){
 
 
-    // mark that user went to payment app
+//     // mark that user went to payment app
+//   localStorage.setItem("upi_redirect", "true");
+
+//   window.location.href = getUPILink();
+
+
+// }
+
+// // ✅ Smart return detection (ONLY when user comes back)
+// document.addEventListener("visibilitychange", () => {
+
+//   if(document.visibilityState === "visible"){
+
+//     const redirected = localStorage.getItem("upi_redirect");
+
+//     if(redirected === "true"){
+
+//       // clear flag
+//       localStorage.removeItem("upi_redirect");
+
+//       // show message AFTER returning (not during payment)
+//       setTimeout(()=>{
+//         alert("If you have completed the payment, please upload receipt. If not, use UPI ID or QR code.");
+//       }, 5000);
+//     }
+//   }
+
+// });
+
+
+
+
+
+
+const upiId = "umeshcse09@ybl";
+const payeeName = "K B UMESH";
+const amount = "800";
+const note = "JP Boys Registration Fee";
+
+function payPhonePe() {
+  const params = new URLSearchParams({
+    pa: upiId,
+    pn: payeeName,
+    am: amount,
+    cu: "INR",
+    tn: note
+  });
+
+  const upiLink = "upi://pay?" + params.toString();
+
+  // Remember that the player is going to a payment app
   localStorage.setItem("upi_redirect", "true");
 
-  window.location.href = getUPILink();
-
-
+  // Launch the installed UPI app / app chooser
+  window.location.href = upiLink;
 }
 
-// ✅ Smart return detection (ONLY when user comes back)
 document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" &&
+      localStorage.getItem("upi_redirect") === "true") {
 
-  if(document.visibilityState === "visible"){
+    localStorage.removeItem("upi_redirect");
 
-    const redirected = localStorage.getItem("upi_redirect");
-
-    if(redirected === "true"){
-
-      // clear flag
-      localStorage.removeItem("upi_redirect");
-
-      // show message AFTER returning (not during payment)
-      setTimeout(()=>{
-        alert("If you have completed the payment, please upload receipt. If not, use UPI ID or QR code.");
-      }, 5000);
-    }
+    setTimeout(() => {
+      alert("If your payment is successful, please upload your receipt.");
+    }, 5000);
   }
-
 });
+
 </script>
 
 
